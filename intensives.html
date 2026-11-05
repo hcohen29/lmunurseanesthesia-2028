@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Intensives Week · LMU Nurse Anesthesia · Class of 2028</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:        #08121f;
+      --ink-mid:    #0d1f36;
+      --ink-soft:   #132840;
+      --gold:       #C9A84C;
+      --gold-dim:   rgba(201,168,76,0.15);
+      --gold-line:  rgba(201,168,76,0.3);
+      --white:      #ffffff;
+      --off-white:  #f7f6f4;
+      --muted:      rgba(255,255,255,0.45);
+      --muted-dark: #6b7280;
+      --border-dark: rgba(255,255,255,0.08);
+      --border-light: #e8e6e2;
+      --radius:     8px;
+      --serif:      'Playfair Display', Georgia, serif;
+      --sans:       'Inter', -apple-system, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--off-white); color: var(--ink); line-height: 1.6; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--ink);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 0 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 66px;
+    }
+    nav > ul { list-style: none; display: flex; gap: 2px; }
+    nav > ul a { color: var(--muted); text-decoration: none; font-size: 12.5px; font-weight: 500; letter-spacing: 0.3px; padding: 6px 12px; border-radius: 6px; transition: all 0.15s; }
+    nav > ul a:hover { color: white; background: rgba(255,255,255,0.06); }
+    .nav-brand-wrap { position: relative; }
+    .nav-brand { display:flex; align-items:center; gap:14px; cursor:pointer; user-select:none; padding:8px 10px; border-radius:var(--radius); transition:background 0.15s; }
+    .nav-brand:hover, .nav-brand.open { background:rgba(255,255,255,0.05); }
+    .nav-monogram { width:36px; height:36px; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:13px; color:var(--gold); letter-spacing:1px; flex-shrink:0; }
+    .nav-caret { color:var(--muted); font-size:9px; margin-left:6px; transition:transform 0.2s; }
+    .nav-brand.open .nav-caret { transform:rotate(180deg); color:var(--gold); }
+    .nav-dropdown { display:none; position:absolute; top:calc(100% + 10px); left:0; background:var(--ink-mid); border:1px solid var(--border-dark); border-radius:var(--radius); min-width:300px; box-shadow:0 20px 60px rgba(0,0,0,0.5); max-height:calc(100vh - 100px); overflow-y:auto; z-index:300; }
+    .nav-dropdown.open { display:block; }
+    .dd-section { padding:8px; border-bottom:1px solid var(--border-dark); }
+    .dd-section:last-child { border-bottom:none; }
+    .dd-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); padding:8px 10px 4px; }
+    .dd-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:6px; color:rgba(255,255,255,0.8); text-decoration:none; font-size:13.5px; font-weight:500; transition:background 0.12s,color 0.12s; }
+    .dd-item:hover { background:rgba(255,255,255,0.06); color:white; }
+    .dd-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; opacity:0.7; }
+    .dd-item:hover .dd-dot { opacity:1; }
+    .dd-sub { font-size:11.5px; color:var(--muted); font-weight:400; }
+
+    /* ── HERO ── */
+    .hero { background: var(--ink); padding: 80px 56px 72px; border-bottom: 1px solid var(--border-dark); }
+    .hero-inner { max-width: 700px; }
+    .hero-kicker { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .hero-kicker::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+    .hero h1 { font-family: var(--serif); font-size: clamp(30px, 4vw, 48px); font-weight: 800; line-height: 1.1; color: white; margin-bottom: 16px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { font-size: 15px; color: var(--muted); font-weight: 300; max-width: 520px; line-height: 1.7; }
+    .hero-meta { margin-top: 28px; display: flex; gap: 24px; flex-wrap: wrap; }
+    .hero-meta-item { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .hero-meta-item strong { color: rgba(255,255,255,0.8); font-weight: 600; }
+    .hero-actions { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-gold { display: inline-flex; align-items: center; gap: 6px; background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 700; padding: 9px 18px; border-radius: 6px; text-decoration: none; letter-spacing: 0.3px; transition: opacity 0.15s; }
+    .btn-gold:hover { opacity: 0.88; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.2); font-size: 12px; font-weight: 600; padding: 9px 18px; border-radius: 6px; text-decoration: none; letter-spacing: 0.3px; transition: all 0.15s; }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); color: white; border-color: rgba(255,255,255,0.35); }
+
+    /* ── CONTENT ── */
+    .content { max-width: 900px; margin: 0 auto; padding: 56px; }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--gold);
+      padding-bottom: 12px; border-bottom: 1px solid var(--gold-line);
+      margin-bottom: 24px; margin-top: 56px;
+    }
+    .section-label:first-child { margin-top: 0; }
+
+    /* ── WEEK GRID ── */
+    .week-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; }
+    .week-col {
+      background: white; border: 1px solid var(--border-light);
+      border-radius: var(--radius); overflow: hidden;
+      cursor: pointer; transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .week-col:hover { border-color: var(--gold-line); box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .week-col.active { border-color: var(--gold); box-shadow: 0 4px 20px rgba(201,168,76,0.18); }
+    .week-col-header {
+      background: var(--ink); padding: 12px 14px;
+    }
+    .week-col.active .week-col-header { background: var(--gold); }
+    .week-day { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .week-col.active .week-day { color: rgba(0,0,0,0.5); }
+    .week-date { font-size: 15px; font-weight: 700; color: white; }
+    .week-col.active .week-date { color: var(--ink); }
+    .week-blocks { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .wblock {
+      border-radius: 5px; padding: 7px 10px;
+      font-size: 11px; font-weight: 600; line-height: 1.35;
+    }
+    .wb-gold    { background: #fdf3dc; color: #7a5c00; }
+    .wb-blue    { background: #e8f0ff; color: #1a4fa8; }
+    .wb-green   { background: #e8f5ee; color: #1a6b40; }
+    .wb-purple  { background: #f5f0ff; color: #5b35b5; }
+    .wb-amber   { background: #fff4e6; color: #9a4f00; }
+    .wb-pink    { background: #fdeef5; color: #8b1a5a; }
+
+    /* ── DAY DETAIL ── */
+    .day-detail {
+      background: white; border: 1px solid var(--border-light);
+      border-radius: var(--radius); overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .day-detail-header {
+      background: var(--ink); padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .day-detail-title { font-size: 14px; font-weight: 700; color: white; }
+    .day-detail-date { font-size: 11px; color: var(--gold); font-weight: 600; }
+    .detail-rows { display: flex; flex-direction: column; }
+    .detail-row {
+      display: grid; grid-template-columns: 90px 1fr;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-time {
+      padding: 14px 16px; font-size: 11px; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.3px;
+      background: var(--off-white); border-right: 1px solid var(--border-light);
+      display: flex; align-items: flex-start; padding-top: 16px;
+    }
+    .detail-content { padding: 14px 18px; }
+    .detail-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .detail-desc { font-size: 12.5px; color: var(--muted-dark); line-height: 1.65; }
+    .detail-desc strong { color: var(--ink); font-weight: 600; }
+    .bay-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .bay-pill {
+      font-size: 11px; font-weight: 600; padding: 4px 10px;
+      background: var(--off-white); border: 1px solid var(--border-light);
+      border-radius: 20px; color: var(--ink);
+    }
+    .bay-pill span { color: var(--gold); font-weight: 700; margin-right: 4px; }
+
+    /* ── OBSERVATION TABLE ── */
+    .obs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .obs-day { background: white; border: 1px solid var(--border-light); border-radius: var(--radius); overflow: hidden; }
+    .obs-day-header { background: var(--ink); padding: 14px 20px; }
+    .obs-day-date { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+    .obs-day-label { font-size: 14px; font-weight: 700; color: white; }
+    .obs-site { padding: 14px 20px; border-bottom: 1px solid var(--border-light); }
+    .obs-site:last-child { border-bottom: none; }
+    .obs-site-name { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .obs-name { font-size: 13px; color: var(--ink); padding: 5px 0; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 8px; }
+    .obs-name:last-child { border-bottom: none; }
+    .obs-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+    /* ── INFO CARDS ── */
+    .info-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .info-card { flex: 1; min-width: 180px; background: white; border: 1px solid var(--border-light); border-radius: var(--radius); padding: 18px 20px; }
+    .info-card-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .info-card-val { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .info-card-sub { font-size: 12px; color: var(--muted-dark); margin-top: 2px; }
+
+    footer { background: var(--ink); border-top: 1px solid var(--border-dark); padding: 36px 56px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-left { font-size: 12px; color: var(--muted); }
+    .footer-left strong { color: rgba(255,255,255,0.7); font-weight: 600; }
+    .footer-right a { color: var(--gold); text-decoration: none; font-size: 11px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      nav > ul { display: none; }
+      .hero { padding: 56px 24px 48px; }
+      .content { padding: 32px 20px; }
+      .obs-grid { grid-template-columns: 1fr; }
+      .week-grid { grid-template-columns: 1fr 1fr; }
+      .detail-row { grid-template-columns: 70px 1fr; }
+      .bay-pills { flex-direction: column; }
+      .hero-meta { gap: 14px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div style="display:flex;align-items:center;gap:4px;">
+    <a href="./index.html" style="display:flex;align-items:center;padding:8px 8px;color:var(--muted);font-size:18px;text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--muted)'" title="Back to Hub">&#8592;</a>
+    <div class="nav-brand-wrap">
+      <div class="nav-brand" onclick="toggleDropdown()">
+        <div class="nav-monogram">NA</div>
+        <div>
+          <div style="font-size:14px;font-weight:600;color:white;letter-spacing:0.3px;">Class of 2028</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0.3px;">Intensives Week</div>
+        </div>
+        <span class="nav-caret">&#9660;</span>
+      </div>
+      <div class="nav-dropdown" id="navDropdown">
+        <div class="dd-section">
+          <div class="dd-label">Quick Links</div>
+          <a href="./index.html" class="dd-item"><span class="dd-dot"></span><div><div>← Back to Hub</div><div class="dd-sub">Class of 2028 home</div></div></a>
+          <a href="./zoom.html" class="dd-item"><span class="dd-dot"></span><div><div>Zoom Links</div><div class="dd-sub">Lecture &amp; office hour links</div></div></a>
+          <a href="./calendar.html" class="dd-item"><span class="dd-dot"></span><div><div>Full Calendar</div><div class="dd-sub">All program dates</div></div></a>
+          <a href="./program.html" class="dd-item"><span class="dd-dot"></span><div><div>Curriculum Overview</div><div class="dd-sub">All 9 semesters</div></div></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul>
+    <li><a href="./index.html#resources">Resources</a></li>
+    <li><a href="./index.html#surveys">Surveys</a></li>
+    <li><a href="./zoom.html">Zoom</a></li>
+    <li><a href="./calendar.html">Calendar</a></li>
+    <li><a href="./program.html">Curriculum</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">NURS 753a · Class of 2028</div>
+    <h1>Intensives <span>Week.</span></h1>
+    <p>Nov 9–13, 2026 · MANS Building, Harrogate Campus. Five days of simulation, shadow experiences, skill stations, and check-offs.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>Location</strong> 6965 Cumberland Gap Pkwy</div>
+      <div class="hero-meta-item"><strong>Week of</strong> Nov 9 – 13, 2026</div>
+    </div>
+    <div class="hero-actions">
+      <a href="./NURS-753a-Intensive-Schedule.pdf" target="_blank" rel="noopener" class="btn-gold">View Schedule ↗</a>
+      <a href="https://www.lmunet.edu/about-lmu/documents/LMU2017CampusMap.pdf" target="_blank" rel="noopener" class="btn-outline">Campus Map ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="content">
+
+  <!-- QUICK INFO -->
+  <div class="info-row">
+    <div class="info-card">
+      <div class="info-card-label">Start Times</div>
+      <div class="info-card-val">Varies by day</div>
+      <div class="info-card-sub">Mon &amp; Tue · 9:00 AM &nbsp;·&nbsp; Wed &amp; Thu · 8:30 AM &nbsp;·&nbsp; Fri · 8:00 AM</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Location</div>
+      <div class="info-card-val">MANS Building</div>
+      <div class="info-card-sub">6965 Cumberland Gap Pkwy, Harrogate</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">White Coat Fitting</div>
+      <div class="info-card-val">Friday · 9:00 AM</div>
+      <div class="info-card-sub">Lambert Uniforms — during check-offs</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Friendsgiving 🍂</div>
+      <div class="info-card-val">Friday · 6:00 PM</div>
+      <div class="info-card-sub">The MAC Shack — after check-offs wrap up</div>
+    </div>
+  </div>
+
+  <!-- WEEKLY OVERVIEW -->
+  <div class="section-label">Weekly Schedule</div>
+  <p style="font-size:13px;color:var(--muted-dark);margin-bottom:20px;">Click any day for details.</p>
+
+  <div class="week-grid">
+    <div class="week-col active" onclick="showDetail('mon',this)" id="col-mon">
+      <div class="week-col-header">
+        <div class="week-day">Monday</div>
+        <div class="week-date">Nov 9</div>
+      </div>
+      <div class="week-blocks">
+        <div class="wblock wb-gold">9 AM · Cohort Demo</div>
+        <div class="wblock wb-purple">12 PM · Lunch + Zoom</div>
+        <div class="wblock wb-blue">PM · Bay Rotations</div>
+      </div>
+    </div>
+    <div class="week-col" onclick="showDetail('tue',this)" id="col-tue">
+      <div class="week-col-header">
+        <div class="week-day">Tuesday</div>
+        <div class="week-date">Nov 10</div>
+      </div>
+      <div class="week-blocks">
+        <div class="wblock wb-blue">9 AM · Bay Rotations</div>
+        <div class="wblock wb-amber">All Day · ACLS/BLS/PALS</div>
+      </div>
+    </div>
+    <div class="week-col" onclick="showDetail('wed',this)" id="col-wed">
+      <div class="week-col-header">
+        <div class="week-day">Wednesday</div>
+        <div class="week-date">Nov 11</div>
+      </div>
+      <div class="week-blocks">
+        <div class="wblock wb-green">Group A · Shadow Day</div>
+        <div class="wblock wb-blue">Group B · Practice</div>
+        <div class="wblock wb-purple">2 PM · Wellness + Dismissal</div>
+      </div>
+    </div>
+    <div class="week-col" onclick="showDetail('thu',this)" id="col-thu">
+      <div class="week-col-header">
+        <div class="week-day">Thursday</div>
+        <div class="week-date">Nov 12</div>
+      </div>
+      <div class="week-blocks">
+        <div class="wblock wb-blue">Group A · Practice</div>
+        <div class="wblock wb-green">Group B · Shadow Day</div>
+      </div>
+    </div>
+    <div class="week-col" onclick="showDetail('fri',this)" id="col-fri">
+      <div class="week-col-header">
+        <div class="week-day">Friday</div>
+        <div class="week-date">Nov 13</div>
+      </div>
+      <div class="week-blocks">
+        <div class="wblock wb-amber">8 AM · Check-Offs</div>
+        <div class="wblock wb-gold">9 AM · White Coat Fitting</div>
+        <div class="wblock wb-purple">11 AM · Lunch + NAPA</div>
+        <div class="wblock wb-blue">12:30 · DNP Presentations</div>
+        <div class="wblock wb-pink">6 PM · 🍂 Friendsgiving</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL PANEL -->
+  <div id="detail-mon" class="day-detail">
+    <div class="day-detail-header">
+      <div class="day-detail-title">Monday, November 9</div>
+      <div class="day-detail-date">Start: 9:00 AM</div>
+    </div>
+    <div class="detail-rows">
+      <div class="detail-row">
+        <div class="detail-time">9:00 AM</div>
+        <div class="detail-content">
+          <div class="detail-title">Full Cohort Demo</div>
+          <div class="detail-desc">Faculty-led demonstration (~60 min) of the complete machine check-off, breathing circuit assembly, and pre-op room setup. All 25 students observe together.</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">12:00 PM</div>
+        <div class="detail-content">
+          <div class="detail-title">Lunch</div>
+          <div class="detail-desc"><strong>Dr. Gavin Roth (ARH Facilities)</strong> via Zoom — sets expectations for the afternoon bay stations. <strong>Financial Consultant Presentation</strong> also during this block.</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">PM</div>
+        <div class="detail-content">
+          <div class="detail-title">Bay Rotations — Groups of 4–5 · ~50 min/station</div>
+          <div class="bay-pills">
+            <div class="bay-pill"><span>Bay 1</span>Machine check-off (FDA protocol, gas flow, vaporizer, ventilator)</div>
+            <div class="bay-pill"><span>Bay 2</span>Breathing circuit, CO₂ absorber, APL valve, leak test</div>
+            <div class="bay-pill"><span>Bay 3</span>Pre-op room setup, emergency drugs, suction, monitors, charting (AIMS vs. paper)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="detail-tue" class="day-detail" style="display:none;">
+    <div class="day-detail-header">
+      <div class="day-detail-title">Tuesday, November 10</div>
+      <div class="day-detail-date">Start: 9:00 AM</div>
+    </div>
+    <div class="detail-rows">
+      <div class="detail-row">
+        <div class="detail-time">9:00 AM</div>
+        <div class="detail-content">
+          <div class="detail-title">Bay Rotations — Positioning &amp; Airway</div>
+          <div class="bay-pills">
+            <div class="bay-pill"><span>Bay 1</span>Positioning — supine, lithotomy, lateral, prone; OR table mechanics</div>
+            <div class="bay-pill"><span>Bay 2</span>Mask ventilation, OPA/NPA insertion, LMA Classic &amp; ProSeal</div>
+            <div class="bay-pill"><span>Bay 3</span>Induction sequence — IV induction, DL (Mac/Miller), ETT, ETCO₂, video laryngoscopy</div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">All Day</div>
+        <div class="detail-content">
+          <div class="detail-title">ACLS / BLS / PALS Renewal</div>
+          <div class="detail-desc">Certification renewal with <strong>Dr. Roberts</strong> runs alongside bay rotations throughout the day.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="detail-wed" class="day-detail" style="display:none;">
+    <div class="day-detail-header">
+      <div class="day-detail-title">Wednesday, November 11 — Shadow Day 1</div>
+      <div class="day-detail-date">Group A shadows · Group B practices</div>
+    </div>
+    <div class="detail-rows">
+      <div class="detail-row">
+        <div class="detail-time">8:30 AM</div>
+        <div class="detail-content">
+          <div class="detail-title">Group A — Shadow at Clinical Site (Full Day)</div>
+          <div class="detail-desc">Middlesboro ARH or Barbourville ARH — see assignment list below.</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">8:00 AM</div>
+        <div class="detail-content">
+          <div class="detail-title">Group B — Rolling Station Practice</div>
+          <div class="bay-pills">
+            <div class="bay-pill"><span>Bay 1</span>Machine check-off, breathing circuit, room setup</div>
+            <div class="bay-pill"><span>Bay 2</span>All positioning types + OR table mechanics</div>
+            <div class="bay-pill"><span>Bay 3</span>Airway (ETT, LMA), induction, video laryngoscopy</div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">2:00 PM</div>
+        <div class="detail-content">
+          <div class="detail-title">Cohort Wellness Activity — Early Dismissal</div>
+          <div class="detail-desc">Full cohort wellness activity, then dismissed at 2:00 PM.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="detail-thu" class="day-detail" style="display:none;">
+    <div class="day-detail-header">
+      <div class="day-detail-title">Thursday, November 12 — Shadow Day 2</div>
+      <div class="day-detail-date">Group B shadows · Group A practices</div>
+    </div>
+    <div class="detail-rows">
+      <div class="detail-row">
+        <div class="detail-time">8:00 AM</div>
+        <div class="detail-content">
+          <div class="detail-title">Group A — Rolling Station Practice</div>
+          <div class="bay-pills">
+            <div class="bay-pill"><span>Bay 1</span>Machine check-off, breathing circuit, room setup</div>
+            <div class="bay-pill"><span>Bay 2</span>All positioning types + OR table mechanics</div>
+            <div class="bay-pill"><span>Bay 3</span>Airway (ETT, LMA), induction, video laryngoscopy</div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">8:30 AM</div>
+        <div class="detail-content">
+          <div class="detail-title">Group B — Shadow at Clinical Site (Full Day)</div>
+          <div class="detail-desc">Middlesboro ARH or Barbourville ARH — see assignment list below.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="detail-fri" class="day-detail" style="display:none;">
+    <div class="day-detail-header">
+      <div class="day-detail-title">Friday, November 13 — Check-Off Day</div>
+      <div class="day-detail-date">Start: 8:00 AM</div>
+    </div>
+    <div class="detail-rows">
+      <div class="detail-row">
+        <div class="detail-time">8:00 AM</div>
+        <div class="detail-content">
+          <div class="detail-title">Rolling Station Check-Offs — Scored (Pass/Fail)</div>
+          <div class="bay-pills">
+            <div class="bay-pill"><span>Bay 1</span>Machine check-off — complete FDA protocol</div>
+            <div class="bay-pill"><span>Bay 2</span>Positioning scenario — faculty-assigned; demonstrate padding, protection, documentation</div>
+            <div class="bay-pill"><span>Bay 3</span>Induction sequence → DL → ETCO₂ confirmation; video laryngoscopy as backup</div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">9:00 AM</div>
+        <div class="detail-content">
+          <div class="detail-title">Lambert Uniforms — White Coat Fitting</div>
+          <div class="detail-desc">Measurements taken during the check-off block.</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">11:00 AM</div>
+        <div class="detail-content">
+          <div class="detail-title">Lunch + NAPA Presentation</div>
+          <div class="detail-desc">Turkey Creek MC and North Knoxville MC.</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">12:30 PM</div>
+        <div class="detail-content">
+          <div class="detail-title">DNP Senior Project Dissemination</div>
+          <div class="detail-desc">100 MANS Building, Harrogate Campus · 12:30 – 2:00 PM</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-time">2:00 PM</div>
+        <div class="detail-content">
+          <div class="detail-title">Remaining Check-Offs</div>
+          <div class="detail-desc">Final slots 2:00 – 4:00 PM.</div>
+        </div>
+      </div>
+      <div class="detail-row" style="background:#fffdf5;">
+        <div class="detail-time" style="background:#fdf3dc;">6:00 PM</div>
+        <div class="detail-content">
+          <div class="detail-title">🍂 Friendsgiving at the MAC Shack</div>
+          <div class="detail-desc">Decompress, do what you need to do, then come celebrate. <a href="https://www.surveymonkey.com/r/PSLWPRT" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">RSVP →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBSERVATION ASSIGNMENTS -->
+  <div class="section-label">Shadow Day Assignments</div>
+  <p style="font-size:13.5px;color:var(--muted-dark);margin-bottom:24px;line-height:1.7;">Group A shadows on <strong style="color:var(--ink);">Wednesday, Nov 11</strong> · Group B shadows on <strong style="color:var(--ink);">Thursday, Nov 12</strong>. Both groups practice on campus the day they're not shadowing.</p>
+
+  <div class="obs-grid">
+
+    <!-- DAY 1 -->
+    <div class="obs-day">
+      <div class="obs-day-header">
+        <div class="obs-day-date">Group A · Wed, Nov 11</div>
+        <div class="obs-day-label">Shadow Day 1</div>
+      </div>
+      <div class="obs-site">
+        <div class="obs-site-name">Middlesboro</div>
+        <div class="obs-name"><span class="obs-dot"></span>Alyssa Baker</div>
+        <div class="obs-name"><span class="obs-dot"></span>Lucas Rice</div>
+        <div class="obs-name"><span class="obs-dot"></span>Muhammad Shabbir</div>
+        <div class="obs-name"><span class="obs-dot"></span>Mekides Tamerat</div>
+        <div class="obs-name"><span class="obs-dot"></span>Amelia Scofield</div>
+        <div class="obs-name"><span class="obs-dot"></span>Devika Patel</div>
+        <div class="obs-name"><span class="obs-dot"></span>Ashley Puzon</div>
+      </div>
+      <div class="obs-site">
+        <div class="obs-site-name">Barbourville</div>
+        <div class="obs-name"><span class="obs-dot"></span>Hailey Cohen</div>
+        <div class="obs-name"><span class="obs-dot"></span>Lindsey Lewis</div>
+        <div class="obs-name"><span class="obs-dot"></span>Sarah Hedayati</div>
+        <div class="obs-name"><span class="obs-dot"></span>Connar Greene</div>
+        <div class="obs-name"><span class="obs-dot"></span>Ragen Hampton</div>
+        <div class="obs-name"><span class="obs-dot"></span>Carol Shelton</div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="obs-day">
+      <div class="obs-day-header">
+        <div class="obs-day-date">Group B · Thu, Nov 12</div>
+        <div class="obs-day-label">Shadow Day 2</div>
+      </div>
+      <div class="obs-site">
+        <div class="obs-site-name">Middlesboro</div>
+        <div class="obs-name"><span class="obs-dot"></span>William Maddox</div>
+        <div class="obs-name"><span class="obs-dot"></span>Doaa Owens</div>
+        <div class="obs-name"><span class="obs-dot"></span>Olivia Bell</div>
+        <div class="obs-name"><span class="obs-dot"></span>Preston Adams</div>
+        <div class="obs-name"><span class="obs-dot"></span>Abigail Newberry</div>
+        <div class="obs-name"><span class="obs-dot"></span>Rachel Flowers</div>
+        <div class="obs-name"><span class="obs-dot"></span>Anthony Baiamonte</div>
+      </div>
+      <div class="obs-site">
+        <div class="obs-site-name">Barbourville</div>
+        <div class="obs-name"><span class="obs-dot"></span>John Ashley Guidroz</div>
+        <div class="obs-name"><span class="obs-dot"></span>Rene Greathouse</div>
+        <div class="obs-name"><span class="obs-dot"></span>Julia Gigliotti</div>
+        <div class="obs-name"><span class="obs-dot"></span>Daniel Wood</div>
+        <div class="obs-name"><span class="obs-dot"></span>Collin Schoonover</div>
+        <div class="obs-name"><span class="obs-dot"></span>Sean McManus</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>LMU Nurse Anesthesia · Class of 2028</strong><br>
+    Lincoln Memorial University · Harrogate, Tennessee
+  </div>
+  <div class="footer-right">
+    <a href="mailto:lmunurseanesthesia2028@gmail.com">lmunurseanesthesia2028@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+  function showDetail(day, col) {
+    document.querySelectorAll('.week-col').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.day-detail').forEach(d => d.style.display = 'none');
+    col.classList.add('active');
+    document.getElementById('detail-' + day).style.display = 'block';
+  }
+
+  function toggleDropdown() {
+    const d = document.getElementById('navDropdown');
+    const b = document.querySelector('.nav-brand');
+    const open = d.classList.toggle('open');
+    b.classList.toggle('open', open);
+    if (open) setTimeout(() => document.addEventListener('click', outsideClick), 0);
+    else document.removeEventListener('click', outsideClick);
+  }
+  function closeDropdown() {
+    document.getElementById('navDropdown').classList.remove('open');
+    document.querySelector('.nav-brand').classList.remove('open');
+    document.removeEventListener('click', outsideClick);
+  }
+  function outsideClick(e) {
+    if (!document.querySelector('.nav-brand-wrap').contains(e.target)) closeDropdown();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clinical Rotations · LMU Nurse Anesthesia · Class of 2028</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:        #08121f;
+      --ink-mid:    #0d1f36;
+      --gold:       #C9A84C;
+      --gold-dim:   rgba(201,168,76,0.15);
+      --gold-line:  rgba(201,168,76,0.3);
+      --off-white:  #f7f6f4;
+      --muted:      rgba(255,255,255,0.45);
+      --muted-dark: #6b7280;
+      --border-dark: rgba(255,255,255,0.08);
+      --border-light: #e8e6e2;
+      --radius:     8px;
+      --serif:      'Playfair Display', Georgia, serif;
+      --sans:       'Inter', -apple-system, sans-serif;
+    }
+    body { font-family: var(--sans); background: var(--off-white); color: var(--ink); line-height: 1.6; }
+
+    /* ── NAV ── */
+    nav { position: sticky; top: 0; z-index: 200; background: var(--ink); border-bottom: 1px solid var(--border-dark); padding: 0 56px; display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    nav > ul { list-style: none; display: flex; gap: 2px; }
+    nav > ul a { color: var(--muted); text-decoration: none; font-size: 12.5px; font-weight: 500; letter-spacing: 0.3px; padding: 6px 12px; border-radius: 6px; transition: all 0.15s; }
+    nav > ul a:hover { color: white; background: rgba(255,255,255,0.06); }
+    .nav-brand-wrap { position: relative; }
+    .nav-brand { display:flex; align-items:center; gap:14px; cursor:pointer; user-select:none; padding:8px 10px; border-radius:var(--radius); transition:background 0.15s; }
+    .nav-brand:hover, .nav-brand.open { background:rgba(255,255,255,0.05); }
+    .nav-monogram { width:36px; height:36px; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:13px; color:var(--gold); letter-spacing:1px; flex-shrink:0; }
+    .nav-caret { color:var(--muted); font-size:9px; margin-left:6px; transition:transform 0.2s; }
+    .nav-brand.open .nav-caret { transform:rotate(180deg); color:var(--gold); }
+    .nav-dropdown { display:none; position:absolute; top:calc(100% + 10px); left:0; background:var(--ink-mid); border:1px solid var(--border-dark); border-radius:var(--radius); min-width:280px; box-shadow:0 20px 60px rgba(0,0,0,0.5); z-index:300; }
+    .nav-dropdown.open { display:block; }
+    .dd-section { padding:8px; border-bottom:1px solid var(--border-dark); }
+    .dd-section:last-child { border-bottom:none; }
+    .dd-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); padding:8px 10px 4px; }
+    .dd-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:6px; color:rgba(255,255,255,0.8); text-decoration:none; font-size:13.5px; font-weight:500; transition:background 0.12s; }
+    .dd-item:hover { background:rgba(255,255,255,0.06); color:white; }
+    .dd-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; opacity:0.7; }
+    .dd-sub { font-size:11.5px; color:var(--muted); font-weight:400; }
+
+    /* ── HERO ── */
+    .hero { background: var(--ink); padding: 72px 56px 64px; border-bottom: 1px solid var(--border-dark); }
+    .hero-inner { max-width: 700px; }
+    .hero-kicker { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .hero-kicker::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+    .hero h1 { font-family: var(--serif); font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.1; color: white; margin-bottom: 14px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { font-size: 14.5px; color: var(--muted); font-weight: 300; max-width: 480px; line-height: 1.7; }
+    .hero-actions { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-gold { display:inline-flex; align-items:center; gap:6px; background:var(--gold); color:var(--ink); font-size:12px; font-weight:700; padding:9px 18px; border-radius:6px; text-decoration:none; letter-spacing:0.3px; transition:opacity 0.15s; }
+    .btn-gold:hover { opacity:0.88; }
+    .btn-outline { display:inline-flex; align-items:center; gap:6px; background:transparent; color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.2); font-size:12px; font-weight:600; padding:9px 18px; border-radius:6px; text-decoration:none; transition:all 0.15s; }
+    .btn-outline:hover { background:rgba(255,255,255,0.06); color:white; }
+
+    /* ── CONTENT ── */
+    .content { max-width: 1000px; margin: 0 auto; padding: 52px 56px; }
+    .section-label { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); padding-bottom: 12px; border-bottom: 1px solid var(--gold-line); margin-bottom: 24px; margin-top: 52px; }
+    .section-label:first-child { margin-top: 0; }
+
+    /* ── QUICK LINKS ── */
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .quick-card { background: white; border: 1px solid var(--border-light); border-radius: var(--radius); padding: 20px; text-decoration: none; color: var(--ink); transition: all 0.15s; display: flex; flex-direction: column; gap: 6px; }
+    .quick-card:hover { border-color: var(--gold-line); box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .quick-card-label { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+    .quick-card-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .quick-card-sub { font-size: 12px; color: var(--muted-dark); }
+    .quick-card-cta { font-size: 11.5px; font-weight: 600; color: var(--gold); margin-top: 4px; }
+
+    /* ── ROTATION TABLE ── */
+    .rotation-wrap { overflow-x: auto; border: 1px solid var(--border-light); border-radius: var(--radius); background: white; }
+    .rotation-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 700px; }
+    .rotation-table th { background: var(--ink); color: rgba(255,255,255,0.7); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 11px 14px; text-align: left; white-space: nowrap; }
+    .rotation-table th:first-child { color: white; min-width: 160px; }
+    .rotation-table td { padding: 11px 14px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+    .rotation-table tr:last-child td { border-bottom: none; }
+    .rotation-table tr:hover td { background: var(--off-white); }
+    .student-name { font-weight: 600; color: var(--ink); }
+    .site-pill { display: inline-block; background: var(--gold-dim); border: 1px solid var(--gold-line); color: #7a5c00; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+    .site-tbd { display: inline-block; background: var(--off-white); border: 1px solid var(--border-light); color: var(--muted-dark); font-size: 11px; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+    .round-header-date { font-size: 9px; font-weight: 400; color: rgba(255,255,255,0.4); display: block; margin-top: 1px; letter-spacing: 0; text-transform: none; }
+
+    /* ── PLACEHOLDER SECTION ── */
+    .placeholder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .placeholder-card { background: white; border: 2px dashed var(--border-light); border-radius: var(--radius); padding: 32px 24px; text-align: center; }
+    .placeholder-icon { font-size: 24px; margin-bottom: 10px; }
+    .placeholder-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .placeholder-sub { font-size: 12px; color: var(--muted-dark); }
+
+    footer { background: var(--ink); border-top: 1px solid var(--border-dark); padding: 36px 56px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-left { font-size: 12px; color: var(--muted); }
+    .footer-left strong { color: rgba(255,255,255,0.7); font-weight: 600; }
+    .footer-right a { color: var(--gold); text-decoration: none; font-size: 11px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      nav > ul { display: none; }
+      .hero { padding: 52px 24px 44px; }
+      .content { padding: 32px 20px; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .placeholder-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div style="display:flex;align-items:center;gap:4px;">
+    <a href="./index.html" style="display:flex;align-items:center;padding:8px 8px;color:var(--muted);font-size:18px;text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--muted)'" title="Back to Hub">&#8592;</a>
+    <div class="nav-brand-wrap">
+      <div class="nav-brand" onclick="toggleDropdown()">
+        <div class="nav-monogram">NA</div>
+        <div>
+          <div style="font-size:14px;font-weight:600;color:white;letter-spacing:0.3px;">Class of 2028</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0.3px;">Clinical Rotations</div>
+        </div>
+        <span class="nav-caret">&#9660;</span>
+      </div>
+      <div class="nav-dropdown" id="navDropdown">
+        <div class="dd-section">
+          <div class="dd-label">Quick Links</div>
+          <a href="./index.html" class="dd-item"><span class="dd-dot"></span><div><div>← Back to Hub</div></div></a>
+          <a href="./zoom.html" class="dd-item"><span class="dd-dot"></span><div><div>Zoom Links</div></div></a>
+          <a href="./calendar.html" class="dd-item"><span class="dd-dot"></span><div><div>Full Calendar</div></div></a>
+          <a href="./program.html" class="dd-item"><span class="dd-dot"></span><div><div>Curriculum Overview</div></div></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul>
+    <li><a href="./index.html#resources">Resources</a></li>
+    <li><a href="./index.html#surveys">Surveys</a></li>
+    <li><a href="./zoom.html">Zoom</a></li>
+    <li><a href="./calendar.html">Calendar</a></li>
+    <li><a href="./program.html">Curriculum</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">Class of 2028</div>
+    <h1>Clinical <span>Rotations.</span></h1>
+    <p>Junior rotation assignments, site information, and clinical resources for the Class of 2028.</p>
+    <div class="hero-actions">
+      <a href="https://studentlmunet.sharepoint.com/sites/NurseAnesthesiaClinicalInformation/SitePages/CollabHome.aspx" target="_blank" rel="noopener" class="btn-gold">Clinical SharePoint ↗</a>
+      <a href="./NAP-2028-junior-rotations.xlsx" download class="btn-outline">↓ Download Rotation Sheet</a>
+    </div>
+  </div>
+</section>
+
+<div class="content">
+
+  <!-- QUICK ACCESS -->
+  <div class="section-label">Quick Access</div>
+  <div class="quick-grid">
+    <a href="https://studentlmunet.sharepoint.com/sites/NurseAnesthesiaClinicalInformation/SitePages/CollabHome.aspx" target="_blank" rel="noopener" class="quick-card">
+      <div class="quick-card-label">Portal</div>
+      <div class="quick-card-title">Clinical SharePoint</div>
+      <div class="quick-card-sub">Forms, evaluations, clinical documentation</div>
+      <div class="quick-card-cta">Open →</div>
+    </a>
+    <a href="./NAP-2028-junior-rotations.xlsx" download class="quick-card">
+      <div class="quick-card-label">Document</div>
+      <div class="quick-card-title">Junior Rotation Assignments</div>
+      <div class="quick-card-sub">Full spreadsheet — all 9 rounds</div>
+      <div class="quick-card-cta">Download .xlsx →</div>
+    </a>
+    <div class="quick-card" style="cursor:default;opacity:0.5;">
+      <div class="quick-card-label">Coming Soon</div>
+      <div class="quick-card-title">Site Contacts</div>
+      <div class="quick-card-sub">Preceptor info &amp; site-specific details</div>
+    </div>
+  </div>
+
+  <!-- ROTATION ASSIGNMENTS -->
+  <div class="section-label">Junior Rotation Assignments — Class of 2028</div>
+  <p style="font-size:13px;color:var(--muted-dark);margin-bottom:16px;">Rounds 1 &amp; 2 confirmed. Remaining rounds to be assigned.</p>
+
+  <div class="rotation-wrap">
+    <table class="rotation-table">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Round 1 <span class="round-header-date">May 11 – Jun 25, 2027</span></th>
+          <th>Round 2 <span class="round-header-date">Jun 29 – Aug 20, 2027</span></th>
+          <th>Round 3 <span class="round-header-date">Aug 24 – Oct 15</span></th>
+          <th>Round 4 <span class="round-header-date">Oct 19 – Dec 10</span></th>
+          <th>Round 5+ <span class="round-header-date">Dec 2027 onwards</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="student-name">Preston Adams</span></td><td><span class="site-pill">Lake Cumberland</span></td><td><span class="site-pill">Barbourville</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Anthony Baiamonte</span></td><td><span class="site-pill">Lake Cumberland</span></td><td><span class="site-pill">Floyd</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Alyssa Baker</span></td><td><span class="site-pill">Pikeville</span></td><td><span class="site-pill">SJE</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Olivia Bell</span></td><td><span class="site-pill">Barbourville</span></td><td><span class="site-pill">Lake Cumberland</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Hailey Cohen</span></td><td><span class="site-pill">Ephraim RMC</span></td><td><span class="site-pill">Lake Cumberland</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Rachel Flowers</span></td><td><span class="site-pill">Pikeville</span></td><td><span class="site-pill">Hazard</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Julia Gigliotti</span></td><td><span class="site-pill">Harlan ARH</span></td><td><span class="site-pill">Ephraim</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Rene Greathouse</span></td><td><span class="site-pill">St Joseph East</span></td><td><span class="site-pill">Highlands</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Connar Greene</span></td><td><span class="site-pill">UK Kings Daughters</span></td><td><span class="site-pill">Highlands</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">John Ashley Guidroz</span></td><td><span class="site-pill">UK Kings Daughters</span></td><td><span class="site-pill">Middlesboro</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Ragen Hampton</span></td><td><span class="site-pill">Ephraim RMC</span></td><td><span class="site-pill">SJE</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Sarah Hedayati</span></td><td><span class="site-pill">Hazard ARH</span></td><td><span class="site-pill">Ephraim</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Devika Lay (Patel)</span></td><td><span class="site-pill">Hazard ARH</span></td><td><span class="site-pill">Pikeville</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Lindsey Lewis</span></td><td><span class="site-pill">Clinch Valley MC</span></td><td><span class="site-pill">Lake Cumberland</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">William Maddox</span></td><td><span class="site-pill">Highlands ARH</span></td><td><span class="site-pill">SJE</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Sean McManus</span></td><td><span class="site-pill">Hamilton MC</span></td><td><span class="site-pill">Kings Daughters</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Abigail Newberry</span></td><td><span class="site-pill">UK Kings Daughters</span></td><td><span class="site-pill">Hamilton</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Doaa Owens</span></td><td><span class="site-pill">Ephraim RMC</span></td><td><span class="site-pill">Pikeville</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Ashley Puzon</span></td><td><span class="site-pill">Pikeville</span></td><td><span class="site-pill">Hazard</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Lucas Rice</span></td><td><span class="site-pill">Highlands ARH</span></td><td><span class="site-pill">Kings Daughters</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Collin Schoonover</span></td><td><span class="site-pill">Middlesboro ARH</span></td><td><span class="site-pill">Kings Daughters</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Amelia Scofield</span></td><td><span class="site-pill">St Joseph East</span></td><td><span class="site-pill">Clinch Valley</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Muhammad Shabbir</span></td><td><span class="site-pill">Middlesboro ARH</span></td><td><span class="site-pill">Pikeville</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Carol Shelton</span></td><td><span class="site-pill">Floyd MC</span></td><td><span class="site-pill">Lake Cumberland</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Mekides Tamerat</span></td><td><span class="site-pill">St Joseph East</span></td><td><span class="site-pill">Harlan</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+        <tr><td><span class="student-name">Daniel Wood</span></td><td><span class="site-pill">Lake Cumberland</span></td><td><span class="site-pill">Middlesboro</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td><td><span class="site-tbd">TBD</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- COMING SOON SECTIONS -->
+  <div class="section-label">More Resources</div>
+  <div class="placeholder-grid">
+    <div class="placeholder-card">
+      <div class="placeholder-icon">📋</div>
+      <div class="placeholder-title">Site Contacts &amp; Preceptors</div>
+      <div class="placeholder-sub">Site-specific contacts, parking info, and what to expect at each location</div>
+    </div>
+    <div class="placeholder-card">
+      <div class="placeholder-icon">📄</div>
+      <div class="placeholder-title">Forms &amp; Documents</div>
+      <div class="placeholder-sub">Clinical paperwork, evaluation forms, and required documentation</div>
+    </div>
+    <div class="placeholder-card">
+      <div class="placeholder-icon">📅</div>
+      <div class="placeholder-title">Future Rotation Rounds</div>
+      <div class="placeholder-sub">Rounds 3–9 will appear here as assignments are confirmed</div>
+    </div>
+    <div class="placeholder-card">
+      <div class="placeholder-icon">💬</div>
+      <div class="placeholder-title">Site Tips from the Class</div>
+      <div class="placeholder-sub">Peer-sourced notes on what to bring, what to know, and what to expect</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>LMU Nurse Anesthesia · Class of 2028</strong><br>
+    Lincoln Memorial University · Harrogate, Tennessee
+  </div>
+  <div class="footer-right">
+    <a href="mailto:lmunurseanesthesia2028@gmail.com">lmunurseanesthesia2028@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+  function toggleDropdown() {
+    const d = document.getElementById('navDropdown');
+    const b = document.querySelector('.nav-brand');
+    const open = d.classList.toggle('open');
+    b.classList.toggle('open', open);
+    if (open) setTimeout(() => document.addEventListener('click', outsideClick), 0);
+    else document.removeEventListener('click', outsideClick);
+  }
+  function closeDropdown() {
+    document.getElementById('navDropdown').classList.remove('open');
+    document.querySelector('.nav-brand').classList.remove('open');
+    document.removeEventListener('click', outsideClick);
+  }
+  function outsideClick(e) {
+    if (!document.querySelector('.nav-brand-wrap').contains(e.target)) closeDropdown();
+  }
+</script>
+</body>
+</html>
